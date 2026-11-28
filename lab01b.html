@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+	</head>
+	<body>
+		<script>
+console.log("Dobro Jutro");		
+	console.log("ura je skoraj 10 zjutraj");	
+
+function najvecja_vrednost_pozicija(a, b, c){
+var maks; // ustvarimo pomožno spremenljivko 
+
+
+if (a > b){
+maks = a;
+		}else{
+	maks = b;
+	}
+if(c > maks){
+maks = c;
+}	
+	
+	
+	// ugotovil sem najvejco vrednost
+	// ugotovi kje se je nahajala 
+	
+	
+	if (maks == a){
+	return "prvi";
+	}
+	if (maks == b){
+	return "drugi";
+	}
+	if (maks == c){
+	return "tretji";
+	}
+	
+
+}	
+
+console.log(najvecja_vrednost_pozicija(45, 46, 46));
+
+	/*
+
+drugi
+
+	*/
+
+console.log(najvecja_vrednost_pozicija(3, 14, 1));
+
+	/*
+
+drugi
+
+	*/
+
+console.log(najvecja_vrednost_pozicija(45, 45, 45));
+
+	/*
+
+prvi
+
+	*/
+
+console.log(najvecja_vrednost_pozicija(-12, -33, -125));
+
+	/*
+
+prvi
+
+	*/
+
+console.log(najvecja_vrednost_pozicija(1, 2, 4));
+
+	/*
+
+tretji
+
+	*/
+
+console.log(najvecja_vrednost_pozicija(45, 22, 320));
+
+	/*
+
+tretji
+
+
+*/
+
+		</script>
+	</body>
+</html>

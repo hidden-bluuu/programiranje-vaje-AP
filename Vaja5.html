@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+    </head>
+    <body>
+        <script>
+function  zamenjaj_elementa(t, m, n) {
+	if(m<0 || n<0){
+		return -1;
+		}
+ // prestejemo vrednosti v tabeli: 
+ var len;
+ for(len=0; t[len] != 0; len=len+1){}
+if(m>=len || n>=len){
+return -1;
+
+}
+ // ivedemo menjavo na metih n in m
+ var tmp = t[m];
+ t[m] = t[n];
+ t[n] = tmp;
+ 
+ return 0;
+ 
+}
+function poisci_najmanjsi_element(t, n){
+	j = 0;
+
+    while(t[j] != 0){
+	j++;
+	}
+	if(n >= (j) | n < 0){
+	return -1;
+	}	
+	var min_vrednost = t[n];
+	var min_indeks = n;
+	var i;
+	for( i=n; t[i] != 0; i=i+1){
+		if(t[i] <min_vrednost){
+		 min_vrednost =t[i];
+		 min_indeks = i;
+		 
+		 }
+	}
+	return min_indeks;
+}
+function poisci_najvecji_element(t, n){
+	
+
+	j = 0;
+
+    while(t[j] != 0){
+	j++;
+	}
+	if(n >= (j) | n < 0){
+	return -1;
+	}
+	
+	
+	
+	var maks_vrednost = t[n];
+	var maks_indeks = n;
+	var i;
+	for( i=n; t[i] != 0; i=i+1){
+		if(t[i] >maks_vrednost){
+		 maks_vrednost =t[i];
+		 maks_indeks = i;
+		 
+		 }
+	}
+	return maks_indeks;
+}
+
+function uredi(t, smer) {
+
+
+    var dolzina = 0;
+    while (t[dolzina] != 0) {
+        dolzina++;
+    }
+
+
+    for (var i = 0; i < dolzina; i++) {
+
+
+        var indeks;
+if (smer == 1) {
+    indeks = poisci_najmanjsi_element(t, i);
+} else {
+    indeks = poisci_najvecji_element(t, i);
+}
+
+
+        zamenjaj_elementa(t, indeks, i);
+    }
+}
+
+t = [0];
+uredi(t, 1);
+console.log(JSON.stringify(t));
+
+/*
+[0]
+*/
+t = [1, 2, 3, 4, 5, 6, 0];
+uredi(t, 1);
+console.log(JSON.stringify(t));
+
+/*
+[1, 2, 3, 4, 5, 6, 0]
+*/
+t = [19, 4, 12, 54, 7, 239, 33, 7, 0];
+uredi(t, 1);
+console.log(JSON.stringify(t));
+
+/*
+[4, 7, 7, 12, 19, 33, 54, 239, 0]
+*/
+t = [42, 0];
+uredi(t, -1);
+console.log(JSON.stringify(t));
+
+/*
+[42, 0]
+*/
+t = [2, 2, 45, 23, 2, 6, 45, 1, 0];
+uredi(t, -1);
+console.log(JSON.stringify(t));
+
+/*
+[45, 45, 23, 6, 2, 2, 2, 1, 0]
+*/
+
+
+        </script>
+    </body>
+</html>
