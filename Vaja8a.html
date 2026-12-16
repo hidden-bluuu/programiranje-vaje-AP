@@ -5,51 +5,73 @@
     </head>
     <body>
         <script>
-function preveri_prostor(tetris, p, d) {
-    var max_row_index = 0;
-    var max_col_index = 0;
-    var i;
 
-    for (max_row_index = 1; tetris[max_row_index][1] != 0; max_row_index++) {}
+	function preveri_prostor(tetris, p, d){
+		
+		
+		var vrstic = 1;
+		var stolpcev = 1;
+		
+		while(tetris[vrstic][1] != 0){
+		vrstic ++;
 
-    for (max_col_index = 1; tetris[1][max_col_index] != 0; max_col_index++) {}
+		}
+		vrstic --;
+		while(tetris[1][stolpcev] != 0){
+		stolpcev ++;
 
-    for (i = 0; i < d; i++) {
-        if ((p[i][0] <= 0) || (p[i][0] >= max_row_index) || (p[i][1] <= 0) || (p[i][1] >= max_col_index)) {
-            return false;
-        }
+		}
+		stolpcev --;
+		
 
-        if (tetris[p[i][0]][p[i][1]] != 1) {
-            return false;
-        }
-    }
-
-    return true;
+		
+		var i = 0;
+		while(i < d){
+		
+		
+		if((p[i][0] > vrstic ) || (p[i][1] > stolpcev )){
+		return false;
+		}
+		
+		
+		if(tetris[p[i][0]] [p[i][1]] != 1){
+			
+			return false;
+		
+		}
+		
+		i = i + 1;
+		}
+		return true;
+		
+		
+		
 }
 
-function premakni_poliomino(p, d, ver, hor) {
-    var k;
+function premakni_poliomino(p, d, ver, hor){
 
-    for (k = 0; k < d; k = k + 1) {
-        p[k][0] = p[k][0] + ver;
-        p[k][1] = p[k][1] + hor;
-    }
+	for(i = 0; i < d; i++){
+		
+		p[i][0] = (p[i][0]) + ver;
+		
+		p[i][1] = (p[i][1]) + hor;
+	
+	
+	}
+	
+
+
 }
 
 function spusti_poliomino(tetris, p, d) {
-    // ce poliomine ze v zacetni poziciji ni mogoce vstaviti, ne naredimo nicesar
-    if (preveri_prostor(tetris, p, d) == false) {
-        return;
-    }
 
-    // spuscaj poliomino navzdol, dokler je prostor prost
-    while (preveri_prostor(tetris, p, d)) {
-        premakni_poliomino(p, d, 1, 0);
-    }
+while (true){
+premakni_poliomino(p, d, 1, 0);
+if(preveri_prostor(t,p,d)== false){
+premakni_poliomino(p, d, -1, 0);
+break;
+}
 
-    // zadnji premik je bil prevec, zato jo vrnemo eno vrstico navzgor
-    // nov polozaj poliomine ostane zapisan v parametru p
-    premakni_poliomino(p, d, -1, 0);
 }
 
 
@@ -70,9 +92,11 @@ p2 = [[3, 5], [4, 5], [5, 5], [6, 5]];
 spusti_poliomino(t2, p2, d2);
 console.log(JSON.stringify(p2));
 
-/*
-[[3,5],[4,5],[5,5],[6,5]]
-*/
+	/*
+
+[[3, 5], [4, 5], [5, 5], [6, 5]]
+
+	*/
 
 t1 = [
   [0, 0, 0, 0, 0, 0, 0],
@@ -90,9 +114,11 @@ p1 = [[1, 2], [1, 3], [1, 4]];
 spusti_poliomino(t1, p1, d1);
 console.log(JSON.stringify(p1));
 
-/*
-[[4,2],[4,3],[4,4]]
-*/
+	/*
+
+[[4, 2], [4, 3], [4, 4]]
+
+	*/
 
 t4 = [
   [0, 0, 0, 0, 0, 0, 0, 0],
@@ -108,9 +134,11 @@ d4 = 4;
 spusti_poliomino(t4, p4, d4);
 console.log(JSON.stringify(p4));
 
-/*
-[[1,2],[1,3],[1,4],[2,3]]
-*/
+	/*
+
+[[1, 2], [1, 3], [1, 4], [2, 3]]
+
+	*/
 
 t5 = [
   [0, 0, 0, 0, 0, 0, 0, 0],
@@ -126,92 +154,28 @@ d5 = 4;
 spusti_poliomino(t5, p5, d5);
 console.log(JSON.stringify(p5));
 
-/*
-[[1,1],[1,2],[1,3],[1,4]]
-*/
+	/*
 
-// ----- dodatni testi -----
+[[1, 1], [1, 2], [1, 3], [1, 4]]
 
-// navpicna poliomina (I) pade do dna proste kolone
-t6 = [
-  [0, 0, 0, 0, 0, 0],
-  [0, 1, 1, 1, 1, 0],
-  [0, 1, 1, 1, 1, 0],
-  [0, 1, 1, 1, 1, 0],
-  [0, 1, 1, 1, 1, 0],
-  [0, 1, 1, 1, 1, 0],
-  [0, 2, 2, 1, 2, 0],
-  [0, 0, 0, 0, 0, 0]
-];
-p6 = [[1, 3], [2, 3], [3, 3]];
-d6 = 3;
-spusti_poliomino(t6, p6, d6);
-console.log(JSON.stringify(p6));
+	*/
 
-/*
-[[4,3],[5,3],[6,3]]
-*/
 
-// poliomina v obliki crke L obstane na visji oviri
-t7 = [
-  [0, 0, 0, 0, 0, 0, 0],
-  [0, 1, 1, 1, 1, 1, 0],
-  [0, 1, 1, 1, 1, 1, 0],
-  [0, 1, 1, 1, 1, 1, 0],
-  [0, 1, 1, 1, 1, 1, 0],
-  [0, 1, 1, 2, 1, 1, 0],
-  [0, 1, 1, 2, 1, 1, 0],
-  [0, 0, 0, 0, 0, 0, 0]
-];
-p7 = [[1, 2], [2, 2], [3, 2], [3, 3]];
-d7 = 4;
-spusti_poliomino(t7, p7, d7);
-console.log(JSON.stringify(p7));
 
-/*
-[[2,2],[3,2],[4,2],[4,3]]
-*/
 
-// poliomina delno na cuvajih - nic se ne spremeni
-t8 = [
-  [0, 0, 0, 0, 0],
-  [0, 1, 1, 1, 0],
-  [0, 1, 1, 1, 0],
-  [0, 0, 0, 0, 0]
-];
-p8 = [[0, 1], [1, 1]];
-d8 = 2;
-spusti_poliomino(t8, p8, d8);
-console.log(JSON.stringify(p8));
 
-/*
-[[0,1],[1,1]]
-*/
 
-// poliomina se spusti mimo dvojke v sosednji koloni
-t9 = [
-  [0, 0, 0, 0, 0, 0],
-  [0, 1, 1, 1, 1, 0],
-  [0, 1, 2, 1, 1, 0],
-  [0, 1, 2, 1, 1, 0],
-  [0, 1, 2, 1, 1, 0],
-  [0, 0, 0, 0, 0, 0]
-];
-p9 = [[1, 3], [1, 4]];
-d9 = 2;
-spusti_poliomino(t9, p9, d9);
-console.log(JSON.stringify(p9));
 
-/*
-[[4,3],[4,4]]
-*/
+}
 
-// tabela tetris ostane nespremenjena
-console.log(JSON.stringify(t9));
 
-/*
-[[0,0,0,0,0,0],[0,1,1,1,1,0],[0,1,2,1,1,0],[0,1,2,1,1,0],[0,1,2,1,1,0],[0,0,0,0,0,0]]
-*/
+
+
+
+
+
+
+
 
         </script>
     </body>

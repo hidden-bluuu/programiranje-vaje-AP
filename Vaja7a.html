@@ -5,26 +5,47 @@
     </head>
     <body>
         <script>
-function preveri_prostor(tetris, p, d) {
-    var max_row_index = 0;
-    var max_col_index = 0;
-    var i;
-
-    for (max_row_index = 1; tetris[max_row_index][1] != 0; max_row_index++) {}
-
-    for (max_col_index = 1; tetris[1][max_col_index] != 0; max_col_index++) {}
-
-    for (i = 0; i < d; i++) {
-        if ((p[i][0] <= 0) || (p[i][0] >= max_row_index) || (p[i][1] <= 0) || (p[i][1] >= max_col_index)) {
-            return false;
-        }
-
-        if (tetris[p[i][0]][p[i][1]] != 1) {
-            return false;
-        }
-    }
-
-    return true;
+		
+		function preveri_prostor(tetris, p, d){
+		
+		
+		var vrstic = 1;
+		var stolpcev = 1;
+		
+		while(tetris[vrstic][1] != 0){
+		vrstic ++;
+		//console.log(vrstic, stolpcev);
+		}
+		vrstic --;
+		while(tetris[1][stolpcev] != 0){
+		stolpcev ++;
+		//console.log(vrstic, stolpcev);
+		}
+		stolpcev --;
+		
+		//console.log(vrstic, stolpcev);
+		
+		var i = 0;
+		while(i < d){
+		
+		
+		if((p[i][0] > vrstic ) || (p[i][1] > stolpcev )){
+		return false;
+		}
+		
+		
+		if(tetris[p[i][0]] [p[i][1]] != 1){
+			
+			return false;
+		
+		}
+		
+		i = i + 1;
+		}
+		return true;
+		
+		
+		
 }
 
 
@@ -47,7 +68,6 @@ console.log(preveri_prostor(t1, p1, d1));
 /*
 false
 */
-
 t2 = [
   [0, 0, 0, 0, 0, 0, 0],
   [0, 1, 1, 1, 1, 1, 0],
@@ -66,7 +86,6 @@ console.log(preveri_prostor(t2, p2, d2));
 /*
 true
 */
-
 t3 = [
   [0, 0, 0, 0, 0, 0, 0, 0],
   [0, 1, 1, 1, 1, 1, 1, 0],
@@ -87,7 +106,6 @@ console.log(preveri_prostor(t3, p3, d3));
 /*
 true
 */
-
 t4 = [
   [0, 0, 0, 0, 0, 0],
   [0, 1, 1, 1, 1, 0],
@@ -106,7 +124,6 @@ console.log(preveri_prostor(t4, p4, d4));
 /*
 false
 */
-
 t6 = [
   [0, 0, 0, 0, 0, 0],
   [0, 1, 1, 1, 1, 0],
@@ -120,6 +137,17 @@ console.log(preveri_prostor(t6, p6, d6));
 /*
 false
 */
+
+
+
+
+
+
+
+
+
+
+
 
         </script>
     </body>
