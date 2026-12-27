@@ -6,21 +6,15 @@
     <body>
         <script>
 
-function premakni_poliomino(p, d, ver, hor){
+function premakni_poliomino(p, d, ver, hor) {
+    var k;
 
-	for(i = 0; i < d; i++){
-		
-		p[i][0] = (p[i][0]) + ver;
-		
-		p[i][1] = (p[i][1]) + hor;
-	
-	
-	}
-	
+    for (k = 0; k < d; k = k + 1) {
 
+        p[k][0] = p[k][0] + ver;
 
-
-
+        p[k][1] = p[k][1] + hor;
+    }
 }
 
 

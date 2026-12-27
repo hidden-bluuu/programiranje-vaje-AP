@@ -6,17 +6,25 @@
     <body>
         <script>
 
-function vsota_pravih_deliteljev(n){
-	var vsota = 0; 
-
-
-	for (var i = 1; i < n; i++){
-	if (n%i == 0){
-	vsota = vsota + i;
-	}
-	}
-
+function  vsota_pravih_deliteljev(n) {
+		var delitelj_kandidat = 1;
+		
+		var vsota = 0;
+		
+		
+		
+		
+	for(delitelj_kandidat = 1; delitelj_kandidat <= n/2;delitelj_kandidat++ ){
+		
+		if(n%delitelj_kandidat == 0) {
+		vsota = vsota + delitelj_kandidat;
+		
+		
+			}
+		
+		}
 	return vsota;
+
 }
 
 console.log(vsota_pravih_deliteljev(3));

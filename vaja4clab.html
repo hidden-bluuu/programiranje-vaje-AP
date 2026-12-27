@@ -21,7 +21,7 @@ function poisci_najmanjsi_element(t, n){
 	var min_indeks = n;
 	var i;
 	for( i=n; t[i] != 0; i=i+1){
-		if(t[i] >min_vrednost){
+		if(t[i] <min_vrednost){
 		 min_vrednost =t[i];
 		 min_indeks = i;
 		 
@@ -29,7 +29,6 @@ function poisci_najmanjsi_element(t, n){
 	}
 	return min_indeks;
 }
-
 
 
 t = [23, 7, 12, 9, 728, 3, 13, 0];

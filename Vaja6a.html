@@ -5,19 +5,20 @@
     </head>
     <body>
         <script>
-function brisi_poliomino(tetris) {
-    var i;
-    var j;
-    // tabela je obkrozena z niclami (cuvaji), zato zacnemo pri 1
-    // in gremo dokler ne naletimo na cuvaja
-    for (i = 1; tetris[i][1] != 0; i = i + 1) {
-        for (j = 1; tetris[i][j] != 0; j = j + 1) {
-            // trojke zamenjamo z enicami
-            if (tetris[i][j] == 3) {
-                tetris[i][j] = 1;
-            }
-        }
-    }
+function brisi_poliomino(tetris){
+	var vr = 1;
+	var st = 1;
+	
+	for(vr=1;tetris[vr][1] != 0;vr=vr+1){
+		for(st=1;tetris[vr][st] != 0; st=st+1 ){
+		
+		if(tetris [vr][st] == 3){
+			tetris[vr][st] = 1;
+			}
+		}
+			
+	}
+
 }
 
 // ----- testi -----

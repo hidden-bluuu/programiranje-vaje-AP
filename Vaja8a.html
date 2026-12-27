@@ -63,16 +63,18 @@ function premakni_poliomino(p, d, ver, hor){
 
 }
 
-function spusti_poliomino(tetris, p, d) {
 
-while (true){
+function spusti_poliomino(tetris, p, d) {
+while (preveri_prostor(tetris,p,d)){
 premakni_poliomino(p, d, 1, 0);
-if(preveri_prostor(t,p,d)== false){
+if(preveri_prostor(tetris,p,d)== false){
 premakni_poliomino(p, d, -1, 0);
 break;
+		}
+
+	}
 }
 
-}
 
 
 
@@ -166,7 +168,7 @@ console.log(JSON.stringify(p5));
 
 
 
-}
+
 
 
 

@@ -6,23 +6,19 @@
     <body>
         <script>
 
-	function vstavi_poliomino(tetris, p, d,){
-	
-		for(i = 0; i < d; i++){
-		
-			tetris[(p[i][0])][(p[i][1])] = 2;
-			
-			}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	}
+	function vstavi_poliomino(tetris, p, d) {
+    var k;
+    var i;
+    var j;
+
+    for (k = 0; k < d; k = k + 1) {
+
+        i = p[k][0];
+        j = p[k][1];
+
+        tetris[i][j] = 2;
+    }
+}
 
 
 

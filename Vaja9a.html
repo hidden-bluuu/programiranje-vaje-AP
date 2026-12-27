@@ -5,22 +5,22 @@
     </head>
     <body>
         <script>
-function brisi_vrstico(tetris, n) {
-    var i;
-    var j;
+function brisi_vrstico(t, n) {
 
-    // vse vrstice od n - 1 do 1 kopiramo eno vrstico nize
-    for (i = n; i > 1; i = i - 1) {
-        for (j = 1; tetris[i][j] != 0; j = j + 1) {
-            tetris[i][j] = tetris[i - 1][j];
-        }
-    }
+for(var i=n; t[i-1][1] !=0; i--){
 
-    // v vrstico z indeksom 1 vpisemo same enice (cuvaja ostaneta nicli)
-    for (j = 1; tetris[1][j] != 0; j = j + 1) {
-        tetris[1][j] = 1;
-    }
-}
+	for(var j=1; t[i][j] !=0; j++ )
+	
+		t[i][j] = t[i- 1][j];
+		
+		}
+		
+	i = 1;
+	
+	for(var j=1; t[i][j] !=0; j++)
+	
+	t[i][j] = 1;
+	}
 
 t1 = [
   [0, 0, 0, 0, 0, 0, 0],

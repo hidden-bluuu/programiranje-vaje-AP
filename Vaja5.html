@@ -9,14 +9,14 @@ function  zamenjaj_elementa(t, m, n) {
 	if(m<0 || n<0){
 		return -1;
 		}
- // prestejemo vrednosti v tabeli: 
+
  var len;
  for(len=0; t[len] != 0; len=len+1){}
 if(m>=len || n>=len){
 return -1;
 
 }
- // ivedemo menjavo na metih n in m
+
  var tmp = t[m];
  t[m] = t[n];
  t[n] = tmp;
