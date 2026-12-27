@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tetris</title>
+</head>
+<body>
+
+
+
+<canvas id="tetris" width="1" height="1"></canvas>
+<div id="tocke" style="color:blue; font-size:30px; font-family: Arial, Helvetica, sans-serif;">0</div>
+<div id="sporocilo" style="color:blue; font-size:30px; font-family: Arial, Helvetica, sans-serif;"></div>
+
+<script>
+function povezi_dogodek(element, ime_dogodka, callback) {
+	// Za različne brskalnike
+    if (element.addEventListener) {
+        element.addEventListener(ime_dogodka, callback, false);
+    } else if (element.attachEvent) {
+        element.attachEvent("on" + ime_dogodka, callback);
+    } else {
+        element["on" + ime_dogodka] = callback;
+    }
+}
+
+/***********************************************************************
+10. VAJA - VSTAVI ODZIVE NA PRITISKE TIPK
+************************************************************************/
+povezi_dogodek(document, "keydown", function (e) {
+    e = e || window.event;
+	if (game_over) return;
+	switch (e.key) {
+		case "ArrowLeft":
+			//premakni poliomino v levo
+			premakni_poliomino(poliomina, poliomina.length, 0, -1);
+			if (preveri_prostor(tetris, poliomina, poliomina.length) == false) {
+				premakni_poliomino(poliomina, poliomina.length, 0, 1);
+			}
+			break;
+		case "ArrowRight":
+			//premakni poliomino v desno
+			premakni_poliomino(poliomina, poliomina.length, 0, 1);
+			if (preveri_prostor(tetris, poliomina, poliomina.length) == false) {
+				premakni_poliomino(poliomina, poliomina.length, 0, -1);
+			}
+			break;
+		case "ArrowUp":
+		    //rotiraj poliomino v nasprotni smeri urinega kazalca
+			rotiraj_poliomino(poliomina, poliomina.length, poliomina.os, 1);
+			if (preveri_prostor(tetris, poliomina, poliomina.length) == false) {
+				rotiraj_poliomino(poliomina, poliomina.length, poliomina.os, -1);
+			}
+			break;
+		case " ":
+		    //spusti poliomino
+			spusti_poliomino(tetris, poliomina, poliomina.length);
+			break;
+	}
+	narisi_tetris(tetris, poliomina, poliomina.length);
+});
+
+/***********************************************************************
+RISANJE
+************************************************************************/
+stranica = 20;
+function nastavi_platno(t, id) {
+	var c, ctx;
+	c = document.getElementById("tetris");
+	c.width = t[0].length * 20;
+	c.height = t.length * 20;
+}
+function risi_kvadratek(x, y, dim, rob, barva) {
+	var c, ctx;
+	c = document.getElementById("tetris");
+	ctx = c.getContext("2d");
+	ctx.fillStyle = barva;
+	ctx.fillRect(y * dim + rob, x * dim + rob, dim - 2 * rob, dim - 2 * rob);
+}
+function narisi_tetris(t, p, d) {
+	var i, j;
+	for (i = 0; i < t.length; i++) {
+		for (j = 0; j < t[0].length; j++) {
+			if (t[i][j] == 2) {
+				risi_kvadratek(i, j, stranica, 1, "blue");
+			}
+			if (t[i][j] == 1) {
+				risi_kvadratek(i, j, stranica, 0, "white");
+			}
+			if (t[i][j] == 0) {
+				risi_kvadratek(i, j, stranica, 0, "rgb(200, 255, 220)");
+			}
+		}
+	}
+	for (i = 0; i < d; i++) {
+		risi_kvadratek(p[i][0], p[i][1], stranica, 1, "magenta");
+	}
+}
+
+/***********************************************************************
+IGRALNO POLJE
+************************************************************************/
+
+tetris = [
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+];
+
+/***********************************************************************
+POLIOMINE
+************************************************************************/
+pp = [	[ [2,1], [2,2], [2,3], [2,4] ],			//I
+		[ [2,1], [2,2], [2,3], [3,3] ],			//L
+		[ [2,1], [3,1], [2,2], [2,3] ],			//J
+		[ [2,1], [2,2], [3,2], [3,3] ],			//Z
+		[ [3,1], [3,2], [2,2], [2,3] ],			//S
+		[ [2,1], [2,2], [2,3], [3,2] ],			//T
+		[ [2,1], [2,2], [3,1], [3,2] ]			//O
+];
+
+//Osi za rotacijo:
+pp[0].os = 2;
+pp[1].os = 2;
+pp[2].os = 2;
+pp[3].os = 2;
+pp[4].os = 2;
+pp[5].os = 3;
+pp[6].os = -1; //brez rotacije
+
+//Aktualna poliomina:
+poliomina = [];
+
+/***********************************************************************
+REZULTAT
+************************************************************************/
+tocke = 0;
+
+/***********************************************************************
+FUNKCIJE S PREJŠNJIH LABORATORIJSKIH VAJ
+************************************************************************/
+// Vaja7a
+function preveri_prostor(tetris, p, d) {
+    var max_row_index = 0;
+    var max_col_index = 0;
+    var i;
+
+    for (max_row_index = 1; tetris[max_row_index][1] != 0; max_row_index++) {}
+
+    for (max_col_index = 1; tetris[1][max_col_index] != 0; max_col_index++) {}
+
+    for (i = 0; i < d; i++) {
+        if ((p[i][0] <= 0) || (p[i][0] >= max_row_index) || (p[i][1] <= 0) || (p[i][1] >= max_col_index)) {
+            return false;
+        }
+
+        if (tetris[p[i][0]][p[i][1]] != 1) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// Vaja7b
+function premakni_poliomino(p, d, ver, hor) {
+    var k;
+
+    for (k = 0; k < d; k = k + 1) {
+
+        p[k][0] = p[k][0] + ver;
+
+        p[k][1] = p[k][1] + hor;
+    }
+}
+
+// Vaja7c
+function vstavi_poliomino(tetris, p, d) {
+    var k;
+    var i;
+    var j;
+
+    for (k = 0; k < d; k = k + 1) {
+
+        i = p[k][0];
+        j = p[k][1];
+
+        tetris[i][j] = 2;
+    }
+}
+
+// Vaja8a
+function spusti_poliomino(tetris, p, d) {
+while (preveri_prostor(tetris,p,d)){
+premakni_poliomino(p, d, 1, 0);
+if(preveri_prostor(tetris,p,d)== false){
+premakni_poliomino(p, d, -1, 0);
+break;
+		}
+
+	}
+}
+
+// Vaja8b
+function  isci_polno_vrstico(tetris) {
+   
+   
+	var vr = 1;
+	var st = 1;
+	var polna;
+	
+	
+	for(vr=1;tetris[vr][1] != 0;vr=vr+1){
+		
+		for(st=1;tetris[vr][st] != 0; st=st+1 ){
+		
+		if(tetris [vr][st] != 2){
+			break;
+			}
+			
+			
+		if(tetris[vr][st+1] == 0){
+			return vr
+		}
+		
+		
+			
+	}
+
+}
+return -1;
+}
+
+// Vaja9a
+function brisi_vrstico(t, n) {
+
+for(var i=n; t[i-1][1] !=0; i--){
+
+	for(var j=1; t[i][j] !=0; j++ )
+	
+		t[i][j] = t[i- 1][j];
+		
+		}
+		
+	i = 1;
+	
+	for(var j=1; t[i][j] !=0; j++)
+	
+	t[i][j] = 1;
+	}
+
+// Vaja9b
+function rotiraj_poliomino(p, d, os, smer) {
+    var k;
+    var vrstica;
+    var stolpec;
+    var ver;
+    var hor;
+
+    if (os == -1) {
+        return;
+    }
+
+    vrstica = p[os][0];
+    stolpec = p[os][1];
+
+    for (k = 0; k < d; k = k + 1) {
+        // odmik od osi vrtenja
+        ver = p[k][0] - vrstica;
+        hor = p[k][1] - stolpec;
+
+        if (smer == 1) {
+            // v nasprotni smeri urinega kazalca
+            p[k][0] = vrstica - hor;
+            p[k][1] = stolpec + ver;
+        } else {
+            // v smeri urinega kazalca
+            p[k][0] = vrstica + hor;
+            p[k][1] = stolpec - ver;
+        }
+    }
+}
+
+
+/***********************************************************************
+IZBIRA NAKLJUČNE POLIOMINE
+************************************************************************/
+
+function nova_poliomina(p, poliomine, hor) {
+//p - poliomina
+//poliomine - 3D tabela vseh poliomina
+//hor - začetni premik v vodoravni smeri
+	var i;
+	var rnd = Math.floor(Math.random() * poliomine.length);
+	for (i = 0; i < poliomine[rnd].length; i++) {
+		//potrebna je kopija:
+	    p[i] = [];
+		p[i][0] = poliomine[rnd][i][0];
+		p[i][1] = poliomine[rnd][i][1] + hor;
+	}
+	p.os = poliomine[rnd].os;
+}
+
+
+/***********************************************************************
+10. VAJA - KODA, KI SE KLIČE SAMODEJNO OB PREDPISANEM ČASOVNEM INTERVALU
+************************************************************************/
+
+function clock_tick() {
+	var vrstica;
+
+	//premakni poliomino za eno vrstico navzdol
+	premakni_poliomino(poliomina, poliomina.length, 1, 0);
+
+	if (preveri_prostor(tetris, poliomina, poliomina.length) == false) {
+		//poliomina je pristala: vrni jo nazaj in jo vstavi v igralno polje
+		premakni_poliomino(poliomina, poliomina.length, -1, 0);
+		vstavi_poliomino(tetris, poliomina, poliomina.length);
+
+		//pobrisi vse polne vrstice, vsaka prinese eno tocko
+		vrstica = isci_polno_vrstico(tetris);
+		while (vrstica != -1) {
+			brisi_vrstico(tetris, vrstica);
+			tocke = tocke + 1;
+			vrstica = isci_polno_vrstico(tetris);
+		}
+		document.getElementById("tocke").innerHTML = tocke;
+
+		//nova poliomina; ce zanjo ni prostora, je igre konec
+		nova_poliomina(poliomina, pp, hor);
+		if (preveri_prostor(tetris, poliomina, poliomina.length) == false) {
+			game_over = true;
+			clearInterval(tetris_timer);
+			document.getElementById("sporocilo").innerHTML = "Konec igre";
+		}
+	}
+
+	narisi_tetris(tetris, poliomina, poliomina.length);
+}
+
+/***********************************************************************
+ZAGON IGRE
+************************************************************************/
+game_over = false;
+nastavi_platno(tetris, "tetris");
+hor = Math.floor(tetris[0].length / 2) - 2;
+nova_poliomina(poliomina, pp, hor);
+narisi_tetris(tetris, poliomina, poliomina.length);
+tetris_timer = setInterval(clock_tick, 500);
+
+</script>
+</body>
+</html>
